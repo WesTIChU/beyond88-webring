@@ -76,7 +76,6 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
           <section class="visitor-counter-block" aria-labelledby="visitor-counter-label">
             <div id="visitor-counter-label" class="visitor-counter-label">TIME TRAVEL VISITORS</div>
             <output id="count" class="visitor-counter" aria-label={`Time travel visitors: ${visitorCount}`}>{visitorDisplay}</output>
-            <small>D1 visit counter</small>
           </section>
         </aside>
         <main><slot /></main>
