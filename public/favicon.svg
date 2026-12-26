@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Beyond 88">
+  <defs>
+    <filter id="circuit-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feFlood flood-color="#e33b2f" flood-opacity=".65" result="red"/>
+      <feComposite in="red" in2="blur" operator="in" result="red-glow"/>
+      <feMerge>
+        <feMergeNode in="red-glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="64" height="64" rx="2" fill="#030411"/>
+  <rect x="2" y="2" width="60" height="60" fill="#070b18" stroke="#29b6c0" stroke-width="2"/>
+  <path d="M6 10h4M54 10h4M6 54h4M54 54h4" stroke="#e33b2f" stroke-width="1" opacity=".75"/>
+  <g fill="none" stroke="#ff9b24" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter" filter="url(#circuit-glow)">
+    <path d="M14 12h12M14 12v18M26 12v18M14 30h12M14 30v22M26 30v22M14 52h12"/>
+    <path d="M38 12h12M38 12v18M50 12v18M38 30h12M38 30v22M50 30v22M38 52h12"/>
+  </g>
+  <g fill="#ffd06a">
+    <rect x="15" y="11" width="10" height="2"/>
+    <rect x="39" y="11" width="10" height="2"/>
+  </g>
+</svg>
