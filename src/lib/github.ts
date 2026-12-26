@@ -114,3 +114,65 @@ export async function pullRequestFiles(
     `/pulls/${number}/files?per_page=100`
   );
 }
+
+export async function createRemovalPullRequest(
+  member: {
+    id: number;
+    name: string;
+    filePath: string;
+    lastSuccessfulCheck: string | null;
+    lastFailedCheck: string | null;
+    consecutiveFailures: number;
+    verificationError: string | null;
+  },
+  runtimeEnv: GitHubEnvironment
+) {
+  const token = runtimeEnv.GITHUB_TOKEN;
+  if (!token) throw new Error('GITHUB_TOKEN is not configured.');
+  const repository = runtimeEnv.GITHUB_REPOSITORY || 'WesTIChU/beyond88-webring';
+  const base = runtimeEnv.GITHUB_BRANCH || 'main';
+  const branch = `removals/${slugify(member.name)}-${member.id}`;
+  const main = await github<{ object: { sha: string } }>(token, repository, `/git/ref/heads/${base}`);
+  const file = await github<{ sha: string }>(token, repository, `/contents/${member.filePath}?ref=${base}`);
+
+  await github(token, repository, '/git/refs', {
+    method: 'POST',
+    body: JSON.stringify({ ref: `refs/heads/${branch}`, sha: main.object.sha })
+  });
+  await github(token, repository, `/contents/${member.filePath}`, {
+    method: 'DELETE',
+    body: JSON.stringify({
+      message: `Propose removing inactive Webring member: ${member.name}`,
+      sha: file.sha,
+      branch
+    })
+  });
+
+  const pullRequest = await github<{ number: number; html_url: string }>(token, repository, '/pulls', {
+    method: 'POST',
+    body: JSON.stringify({
+      title: `Review removal of inactive Webring member: ${member.name}`,
+      head: branch,
+      base,
+      body: [
+        '## Inactive Webring member',
+        '',
+        `**Member:** ${member.name}`,
+        `**Member file:** \`${member.filePath}\``,
+        '',
+        'This pull request proposes removing the member file after repeated external verification failures.',
+        '',
+        '## Verification history',
+        '',
+        `- Last successful check: ${member.lastSuccessfulCheck || 'No successful check recorded'}`,
+        `- Last failed check: ${member.lastFailedCheck || 'Unknown'}`,
+        `- Consecutive failures: ${member.consecutiveFailures}`,
+        `- Latest verification error: ${member.verificationError || 'Unknown'}`,
+        '',
+        'Please check the site before merging. Merging permanently removes the YAML from the directory. Closing this pull request retains the file.'
+      ].join('\n')
+    })
+  });
+
+  return { branch, number: pullRequest.number, url: pullRequest.html_url };
+}

@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { ensureSchema } from '../../lib/db';
+import { dailyOrder } from '../../lib/members';
 
 export const prerender = false;
 
@@ -13,9 +14,12 @@ export const GET: APIRoute = async ({ locals }) => {
   const db = locals.runtime?.env?.DB;
   if (db) await ensureSchema(db);
   const rows = db
-    ? (await db.prepare('SELECT name, url, description FROM submissions WHERE status = ? ORDER BY created_at ASC').bind('approved').all()).results
+    ? (await db.prepare(`SELECT name, url, description
+      FROM submissions
+      WHERE status = ? AND (verification_status IS NULL OR verification_status != ?)
+      ORDER BY created_at ASC`).bind('approved', 'inactive').all()).results
     : [];
-  const websites = rows?.length ? rows : [fallback];
+  const websites = dailyOrder(rows?.length ? rows : [fallback]);
   return new Response(JSON.stringify({ websites }), {
     headers: {
       'content-type': 'application/json; charset=utf-8',

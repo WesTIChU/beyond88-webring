@@ -97,6 +97,19 @@ closed unmerged pull request marks it rejected. A signed GitHub
 whose member YAML has been merged into `directory/` are used for navigation
 and public member data.
 
+The approved-member order is shuffled deterministically once per London
+calendar day. Every endpoint and widget receives the same circular order, which
+changes at midnight in the `Europe/London` timezone and therefore follows GMT
+and BST automatically. Random navigation remains independent of that daily
+order.
+
+The separate `beyond88-webring-verifier` Worker runs hourly. It fetches every
+approved member site, follows HTTP redirects, and checks for the standard
+Beyond 88 widget script. A failed check is retained in D1 without immediate
+removal; members have a 14-day grace period from their last successful check.
+After the grace period, the member becomes inactive and the verifier opens a
+GitHub removal pull request. It never deletes a member YAML directly.
+
 ## Widget usage
 
 Add this to a member site:
