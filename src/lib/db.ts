@@ -27,7 +27,12 @@ export async function ensureSchema(db: Database) {
     db.prepare(`CREATE TABLE IF NOT EXISTS mailing_list (
       email TEXT PRIMARY KEY,
       created_at TEXT NOT NULL
-    )`)
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS visitor_counter (
+      id INTEGER PRIMARY KEY CHECK (id = 1),
+      total INTEGER NOT NULL DEFAULT 0 CHECK (total >= 0)
+    )`),
+    db.prepare('INSERT OR IGNORE INTO visitor_counter (id, total) VALUES (1, 0)')
   ]);
 
   // Keep older databases compatible with the submission workflow.
