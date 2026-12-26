@@ -42,6 +42,7 @@ mailing list, member data endpoint, widget asset endpoints, and admin review
 route need the server runtime.
 
 Production deploys are expected to come from the connected GitHub `main` branch.
+Cloudflare Pages is the deployment host for this repository.
 
 ### D1 database
 
