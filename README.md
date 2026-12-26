@@ -41,6 +41,8 @@ server-side API routes. Do not switch it to a static-only build: the join form,
 mailing list, member data endpoint, widget asset endpoints, and admin review
 route need the server runtime.
 
+Production deploys are expected to come from the connected GitHub `main` branch.
+
 ### D1 database
 
 The app already uses D1. Bind the existing database `beyond88-db` to the
