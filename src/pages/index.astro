@@ -32,7 +32,11 @@ const latestJoiners = approved?.length ? approved : [fallbackMember];
     </table>
      <p class="directory-link"><a href="/members/">View the full Member Directory</a></p>
    </section>
-   <style>
-     .directory-link { margin-top: 14px; }
-   </style>
+    <style>
+      .car { width: 64%; max-width: 460px; }
+      .directory-link { margin-top: 14px; }
+      @media (max-width: 760px) {
+        .car { width: 100%; }
+      }
+    </style>
 </Layout>
