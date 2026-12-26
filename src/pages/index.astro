@@ -12,7 +12,7 @@ const approved = db ? (await db.prepare(`SELECT name, url, description
   ORDER BY created_at DESC LIMIT 5`).bind('approved', 'inactive').all()).results : [];
 const latestJoiners = approved?.length ? approved : [fallbackMember];
 ---
-<Layout current="/" title="Beyond 88 Webring">
+<Layout current="/" title="Beyond 88 Webring - Independent Websites" description="Discover personal websites, independent blogs and creative projects through the Beyond 88 Webring.">
   <section>
     <h1>Welcome to Beyond 88 Webring!</h1>
     <p>Hi! I'm Paul. This webring is a home for personal sites - the kind of places where people share their hobbies, collections, obsessions and ideas, just for the fun of it.</p>

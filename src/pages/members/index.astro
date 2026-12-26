@@ -12,7 +12,7 @@ const approved = db ? (await db.prepare(`SELECT name, url, description
   ORDER BY created_at ASC`).bind('approved', 'inactive').all()).results : [];
 const members = dailyOrder(approved?.length ? approved : [fallbackMember]);
 ---
-<Layout current="/members/" title="Member Directory | Beyond 88 Webring">
+<Layout current="/members/" title="Beyond 88 Webring Members" description="Browse the personal websites, blogs and independent projects currently in the Beyond 88 Webring.">
   <section>
     <h2>Member Directory</h2>
     <p>Explore the personal websites that make up the Beyond 88 Webring.</p>

@@ -1,6 +1,36 @@
 ---
-const { title = 'Beyond 88 Webring', current = '' } = Astro.props;
+const {
+  title = 'Beyond 88 Webring',
+  description = 'Beyond 88 is a retro-styled webring for discovering independent websites.',
+  current = ''
+} = Astro.props;
 const canonical = new URL(Astro.url.pathname, 'https://webring.beyond88.net').toString();
+const socialImage = 'https://webring.beyond88.net/beyond-88-retro-web-badge.png';
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': 'https://webring.beyond88.net/#website',
+      name: 'Beyond 88 Webring',
+      url: 'https://webring.beyond88.net/',
+      description: 'A retro-styled webring for discovering independent websites.'
+    },
+    {
+      '@type': 'Organization',
+      name: 'Beyond 88 Webring',
+      url: 'https://webring.beyond88.net/',
+      logo: socialImage
+    },
+    {
+      '@type': 'WebPage',
+      name: title,
+      description,
+      url: canonical,
+      isPartOf: { '@id': 'https://webring.beyond88.net/#website' }
+    }
+  ]
+};
 import { flux, title as titleImage, date, badge, road } from '../lib/assets';
 import { ensureSchema } from '../lib/db';
 const links = [
@@ -33,7 +63,7 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
-    <meta name="description" content="Beyond 88 Webring - a small corner of the independent web." />
+    <meta name="description" content={description} />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#030411" />
     <link rel="canonical" href={canonical} />
@@ -41,9 +71,16 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Beyond 88 Webring" />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content="Discover personal websites through the Beyond 88 Webring." />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
   <body>
     <div class="shell">
