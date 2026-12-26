@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "beyond88-webring",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-26",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "beyond88-db",
+      "database_id": "98a335b5-ea14-45f8-9569-f4ac4f24ea5f",
+      "migrations_dir": "db"
+    }
+  ]
+}

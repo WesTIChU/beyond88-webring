@@ -55,6 +55,10 @@ database, apply:
 npx wrangler d1 migrations apply beyond88-db --remote
 ```
 
+The checked-in `wrangler.jsonc` records the non-secret Pages output and D1
+binding. It intentionally contains no API tokens, admin credentials, or other
+secrets.
+
 ### Environment variables and secrets
 
 Configure these in the Cloudflare Pages project. Never put their values in
