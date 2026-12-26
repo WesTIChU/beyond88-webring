@@ -5,6 +5,9 @@
   var requestedStyle = 'delorean';
   try { requestedStyle = new URL(scriptElement.src).searchParams.get('style') || requestedStyle; } catch (_) {}
   var current = window.location.origin.replace(/\/$/, '');
+  if (scriptElement && scriptElement.getAttribute('data-beyond88-preview-origin')) {
+    current = normalise(scriptElement.getAttribute('data-beyond88-preview-origin'));
+  }
 
   function normalise(value) {
     try { return new URL(value).origin.replace(/\/$/, ''); } catch (_) { return String(value).replace(/\/$/, ''); }
