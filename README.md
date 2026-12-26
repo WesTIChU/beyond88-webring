@@ -86,9 +86,8 @@ Visitors submit a site at `/join/`. The API validates the fields, ignores the
 honeypot, stores the submission as `pending` in private D1, and opens a GitHub
 pull request from a branch named `submissions/<safe-slug>-<id>`. The branch
 contains only `directory/<safe-slug>.yaml` with `name`, `url`, and
-`description`. Applicant email is optional, remains private in D1, is never
-written to GitHub or returned by an API, and is cleared when the pull request
-is merged or closed.
+`description`. The form does not collect an applicant email address, and no
+email is written to GitHub or returned by an API.
 
 GitHub is the approval system. Maintainers must check the site before merging
 the pull request. A merged pull request marks the D1 submission approved; a
