@@ -1,0 +1,32 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { car } from '../lib/assets';
+import { ensureSchema } from '../lib/db';
+
+const fallbackMember = { name: 'Beyond 88', url: 'https://beyond88.net', description: "Paul's personal site about retro tech, memories, films, games and the independent web." };
+const db = Astro.locals.runtime?.env?.DB;
+if (db) await ensureSchema(db);
+const approved = db ? (await db.prepare('SELECT name, url, description FROM submissions WHERE status = ? ORDER BY created_at DESC LIMIT 5').bind('approved').all()).results : [];
+const latestJoiners = approved?.length ? approved : [fallbackMember];
+---
+<Layout current="/" title="Beyond 88 Webring">
+  <section>
+    <h1>Welcome to Beyond 88 Webring!</h1>
+    <p>Hi! I'm Paul. This webring is a home for personal sites - the kind of places where people share their hobbies, collections, obsessions and ideas, just for the fun of it.</p>
+    <p>Click around the ring, meet other site owners, and consider adding your own site to the loop!</p>
+    <p>- Paul</p>
+    <img class="car" src={car} alt="DeLorean leaving fiery tyre tracks" />
+    <div class="ring">[ <a href="/prev/">Previous</a> | <a href="/random/">Random</a> | <a href="/next/">Next</a> ]</div>
+  </section>
+  <section aria-labelledby="latest-joiners">
+    <h2 id="latest-joiners">Latest Joiners</h2>
+    <p>Here are the newest sites currently approved for the ring.</p>
+    <table>
+      <thead><tr><th>Site</th><th>About</th></tr></thead>
+      <tbody>
+        {latestJoiners.map((member) => <tr><td><a href={member.url}>{member.name}</a></td><td>{member.description}</td></tr>)}
+      </tbody>
+    </table>
+    <p><a href="/members/">View the full Member Directory</a></p>
+  </section>
+</Layout>

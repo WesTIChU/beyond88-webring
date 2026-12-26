@@ -1,0 +1,19 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { ensureSchema } from '../../lib/db';
+
+const fallbackMember = { name: 'Beyond 88', url: 'https://beyond88.net', description: "Paul's personal site: retro tech, time travel, and web nostalgia." };
+const db = Astro.locals.runtime?.env?.DB;
+if (db) await ensureSchema(db);
+const approved = db ? (await db.prepare('SELECT name, url, description FROM submissions WHERE status = ? ORDER BY created_at DESC').bind('approved').all()).results : [];
+const members = approved?.length ? approved : [fallbackMember];
+---
+<Layout current="/members/" title="Member Directory | Beyond 88 Webring">
+  <section>
+    <h2>Member Directory</h2>
+    <p>Explore the personal websites that make up the Beyond 88 Webring.</p>
+    <table><thead><tr><th>Site</th><th>Description</th></tr></thead><tbody>
+      {members.map((member) => <tr><td><a href={member.url}>{member.name}</a></td><td>{member.description}</td></tr>)}
+    </tbody></table>
+  </section>
+</Layout>

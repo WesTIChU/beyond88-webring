@@ -1,0 +1,115 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { badge, title as titleImage } from '../../lib/assets';
+---
+<Layout current="/widgets/" title="Widgets | Beyond 88 Webring">
+  <section>
+    <h2>Widgets</h2>
+    <p>Choose a look, then copy the matching live widget code:</p>
+    <label for="widget-style">Widget style</label>
+    <select id="widget-style">
+      <option value="delorean">DeLorean and fire</option>
+      <option value="b88">B88 shield</option>
+      <option value="beyond88">Beyond88 logo</option>
+      <option value="custom">Custom - add your own HTML/CSS</option>
+    </select>
+    <textarea id="widget-code" aria-label="Webring widget code" readonly rows="3">&lt;script src="https://webring.beyond88.net/widget.js?style=delorean"&gt;&lt;/script&gt;</textarea>
+    <button type="button" id="copy-widget">Copy HTML</button> <span aria-live="polite" id="copy-status"></span>
+    <p class="form-note">Choose <strong>Custom</strong> if you want to design the widget yourself. Copy the script below. It initialises the three live URLs but renders no HTML, so you can create your own Previous, Random and Next markup and style it however you like.</p>
+    <h2>Preview</h2>
+    <p id="widget-preview-text">This is the selected widget style. The graphic appears above the Previous, Random and Next links.</p>
+    <div id="widget-preview" class="widget-preview" aria-label="Preview of the Beyond 88 Webring widget">
+      <img id="widget-preview-graphic" class="widget-car" src="/api/widget-assets/widget-car" alt="" aria-hidden="true" />
+      <div class="widget-links">
+        <span aria-hidden="true">[</span>
+        <a href="/prev/">Previous</a>
+        <span aria-hidden="true">|</span>
+        <a href="/">Beyond88</a>
+        <span aria-hidden="true">|</span>
+        <a href="/random/">Random</a>
+        <span aria-hidden="true">|</span>
+        <a href="/next/">Next</a>
+        <span aria-hidden="true">]</span>
+      </div>
+    </div>
+    <p class="form-note" id="preview-note">The preview is shown inside the Webring site. On another website, it will inherit that site’s own text size and colours.</p>
+    <pre class="custom-example" id="custom-example" hidden><code>&lt;script src="https://webring.beyond88.net/widget.js?style=custom"&gt;&lt;/script&gt;
+&lt;nav id="my-webring" aria-label="My webring"&gt;
+  &lt;a id="ring-previous"&gt;Previous&lt;/a&gt;
+  &lt;a id="ring-random"&gt;Random&lt;/a&gt;
+  &lt;a id="ring-next"&gt;Next&lt;/a&gt;
+&lt;/nav&gt;
+&lt;script&gt;
+  addEventListener('beyond88:ready', (event) =&gt; document.getElementById('ring-previous').href = event.detail.previous);
+  addEventListener('beyond88:ready', (event) =&gt; document.getElementById('ring-random').href = event.detail.random);
+  addEventListener('beyond88:ready', (event) =&gt; document.getElementById('ring-next').href = event.detail.next);
+&lt;/script&gt;</code></pre>
+    <div class="widget-section-gap" aria-hidden="true"></div>
+    <h2>How to add it</h2>
+    <ol class="widget-steps">
+      <li>Press <strong>Copy HTML</strong> above.</li>
+      <li>Open the HTML, template, footer or sidebar of your own website.</li>
+      <li>Paste the script where you want the widget to appear.</li>
+      <li>Save and publish your changes, then click the link to test it.</li>
+    </ol>
+    <h2>How does it know the order?</h2>
+    <p>The same script works for every member. It detects the website address it is running on, checks the approved member list, then works out which site comes before and after it. Random chooses another approved site.</p>
+    <p class="form-note">Your website must be approved and its address must match the URL submitted to the ring. The widget can be placed in a footer, sidebar, or small retro links section.</p>
+  </section>
+  <style>
+    .widget-preview {
+    display: inline-flex;
+    flex-direction: column;
+      align-items: center;
+    gap: 5px;
+      border: 3px double #29b6c0;
+      background: transparent;
+      color: #f4efda;
+      padding: 10px 12px;
+      margin: 4px 0 8px;
+      font-weight: 700;
+    }
+  .widget-car { width: 220px; max-width: 100%; height: auto; }
+  .widget-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
+  .widget-section-gap { height: 14px; }
+    .widget-preview a { color: #c6ed91; }
+    .widget-preview a:hover { color: #ffb632; }
+  .widget-preview.custom-preview { border: 0; padding: 0; background: transparent; font-weight: 400; }
+  .widget-preview.custom-preview a { color: inherit; }
+  .widget-preview[hidden], #preview-note[hidden] { display: none !important; }
+  </style>
+  <script>
+    const widgetStyle = document.getElementById('widget-style');
+    const widgetCode = document.getElementById('widget-code');
+    const previewGraphic = document.getElementById('widget-preview-graphic');
+    const widgetPreview = document.getElementById('widget-preview');
+    const previewText = document.getElementById('widget-preview-text');
+    const customExample = document.getElementById('custom-example');
+    const previewNote = document.getElementById('preview-note');
+    const graphics = {
+      delorean: ['/api/widget-assets/widget-car', '220px'],
+      b88: ['/api/widget-assets/badge', '92px'],
+      beyond88: ['/api/widget-assets/title', '250px'],
+      custom: ['', '0px']
+    };
+    function updateWidgetChoice() {
+      const style = widgetStyle.value;
+      widgetCode.value = `<script src="https://webring.beyond88.net/widget.js?style=${style}"><\/script>`;
+      previewGraphic.src = graphics[style][0];
+      previewGraphic.style.width = graphics[style][1];
+      previewGraphic.hidden = style === 'custom';
+      widgetPreview.classList.toggle('custom-preview', style === 'custom');
+      widgetPreview.hidden = style === 'custom';
+      previewNote.hidden = style === 'custom';
+      customExample.hidden = style !== 'custom';
+      previewText.textContent = style === 'custom'
+        ? 'Custom mode renders no widget markup. It only provides the three live URLs for your own HTML and CSS.'
+        : 'This is the selected widget style. The graphic appears above the Previous, Random and Next links.';
+    }
+    widgetStyle.addEventListener('change', updateWidgetChoice);
+    document.getElementById('copy-widget')?.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(document.getElementById('widget-code').value); document.getElementById('copy-status').textContent = ' Copied!'; }
+      catch { document.getElementById('widget-code').select(); document.getElementById('copy-status').textContent = ' Select and copy the code.'; }
+    });
+  </script>
+</Layout>

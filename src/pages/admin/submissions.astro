@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout current="/admin/submissions" title="Submission Desk | Beyond 88 Webring">
+  <section>
+    <h2>Submission Desk</h2>
+    <p>This private page is for reviewing new ring applications. Approved sites are written to the GitHub directory automatically.</p>
+    <fieldset>
+      <legend>Admin access</legend>
+      <label for="admin-token">Admin token</label>
+      <input id="admin-token" type="password" autocomplete="off" placeholder="Enter your private token" />
+      <button id="load-submissions" type="button">Load pending applications</button>
+      <p id="admin-status" class="form-note" aria-live="polite"></p>
+    </fieldset>
+    <div id="submission-list"></div>
+  </section>
+</Layout>
+<script>
+  const tokenInput = document.querySelector('#admin-token');
+  const loadButton = document.querySelector('#load-submissions');
+  const status = document.querySelector('#admin-status');
+  const list = document.querySelector('#submission-list');
+  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[char]));
+
+  async function load() {
+    const token = tokenInput?.value.trim();
+    if (!token) { status.textContent = 'Enter the admin token first.'; return; }
+    status.textContent = 'Checking the queue...';
+    const response = await fetch('/api/admin/submissions', { headers: { 'x-admin-token': token } });
+    const data = await response.json();
+    if (!response.ok) { status.textContent = data.error || 'Could not load the queue.'; return; }
+    status.textContent = data.submissions.length ? `${data.submissions.length} application(s) waiting.` : 'The queue is empty.';
+    list.innerHTML = data.submissions.map((item) => `<article class="submission" data-id="${item.id}">
+      <h3>${escapeHtml(item.name)}</h3><p><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.url)}</a></p>
+      <p>${escapeHtml(item.description)}</p><p><small>${escapeHtml(item.email)} · ${escapeHtml(item.created_at)}</small></p>
+      <button class="approve" type="button">Approve and publish YAML</button> <button class="reject" type="button">Reject</button>
+      <p class="item-status form-note" aria-live="polite"></p></article>`).join('');
+    list.querySelectorAll('article').forEach((article) => {
+      article.querySelector('.approve')?.addEventListener('click', () => review(article, 'approve'));
+      article.querySelector('.reject')?.addEventListener('click', () => review(article, 'reject'));
+    });
+  }
+
+  async function review(article, action) {
+    const itemStatus = article.querySelector('.item-status');
+    itemStatus.textContent = action === 'approve' ? 'Publishing...' : 'Rejecting...';
+    const response = await fetch('/api/admin/submissions', { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-token': tokenInput.value.trim() }, body: JSON.stringify({ id: Number(article.dataset.id), action }) });
+    const data = await response.json();
+    itemStatus.textContent = response.ok ? (action === 'approve' ? 'Published to GitHub.' : 'Rejected.') : (data.error || 'Action failed.');
+    if (response.ok) article.querySelectorAll('button').forEach((button) => button.disabled = true);
+  }
+  loadButton?.addEventListener('click', load);
+</script>

@@ -1,0 +1,14 @@
+{
+  "name": "beyond88-webring",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/ensure-worker.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.6.0",
+    "astro": "^5.16.0"
+  }
+}

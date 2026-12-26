@@ -1,0 +1,47 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+<Layout current="/join/" title="Join the Ring | Beyond 88 Webring">
+  <section>
+    <h2>Join the Beyond 88 Webring</h2>
+    <p>You do not need a GitHub account to apply. Send your site details through the form and the submission will be held for review.</p>
+    <form id="join-form" method="post" action="/api/submissions">
+      <fieldset>
+        <legend>Site submission</legend>
+        <label for="name">Site name</label>
+        <input id="name" name="name" required maxlength="100" autocomplete="organization" />
+        <label for="url">Website address</label>
+        <input id="url" name="url" type="url" required maxlength="500" placeholder="https://example.com" />
+        <label for="description">Short description</label>
+        <textarea id="description" name="description" required maxlength="500" rows="4" placeholder="What will visitors find on your site?"></textarea>
+        <label for="email">Your email address</label>
+        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" />
+        <div class="honeypot" aria-hidden="true"><label for="website_confirm">Leave this empty</label><input id="website_confirm" name="website_confirm" tabindex="-1" autocomplete="off" /></div>
+        <p class="form-note">Your email is kept private and is only used if we need to contact you about the submission.</p>
+        <button type="submit">Send for review</button>
+        <p id="form-status" class="form-note" aria-live="polite"></p>
+      </fieldset>
+    </form>
+    <h2>What belongs in the ring?</h2>
+    <p>Beyond 88 is for personal websites, independent blogs, creative projects, collections and other small sites made by people who care about their corner of the web.</p>
+    <p>AI-generated tools and websites are welcome, as long as they are useful, original and maintained by a real person. Every site is checked before it can join the ring.</p>
+    <p>Sites should have their own identity and something genuine to share. Commercial pages, scraped content and automated link farms are not what this ring is for.</p>
+    <p>For now, browse the <a href="/members/">Member Directory</a> or return to the <a href="/">home page</a>.</p>
+  </section>
+</Layout>
+<script>
+  const form = document.querySelector('#join-form');
+  const status = document.querySelector('#form-status');
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    status.textContent = 'Sending...';
+    try {
+      const response = await fetch('/api/submissions', { method: 'POST', body: new FormData(form) });
+      const result = await response.json();
+      status.textContent = result.ok ? 'Thanks - your site has been sent for review.' : result.error;
+      if (result.ok) form.reset();
+    } catch {
+      status.textContent = 'The submission desk could not be reached. Please try again later.';
+    }
+  });
+</script>
