@@ -24,7 +24,9 @@ export const GET: APIRoute = async ({ locals }) => {
     headers: {
       'content-type': 'application/json; charset=utf-8',
       'access-control-allow-origin': '*',
-      'cache-control': 'public, max-age=300'
+      // The order changes at London midnight; do not serve yesterday's order
+      // from an edge cache after the timezone boundary.
+      'cache-control': 'no-store'
     }
   });
 };
