@@ -21,7 +21,8 @@ export async function ensureSchema(db: Database) {
       verification_error TEXT,
       removal_branch_name TEXT,
       removal_pull_request_number INTEGER,
-      removal_pull_request_url TEXT
+      removal_pull_request_url TEXT,
+      member_slug TEXT
     )`),
     db.prepare('CREATE INDEX IF NOT EXISTS submissions_status_idx ON submissions(status)'),
     db.prepare(`CREATE TABLE IF NOT EXISTS mailing_list (
@@ -48,4 +49,5 @@ export async function ensureSchema(db: Database) {
   try { await db.prepare('ALTER TABLE submissions ADD COLUMN removal_branch_name TEXT').run(); } catch { /* already present */ }
   try { await db.prepare('ALTER TABLE submissions ADD COLUMN removal_pull_request_number INTEGER').run(); } catch { /* already present */ }
   try { await db.prepare('ALTER TABLE submissions ADD COLUMN removal_pull_request_url TEXT').run(); } catch { /* already present */ }
+  try { await db.prepare('ALTER TABLE submissions ADD COLUMN member_slug TEXT').run(); } catch { /* already present */ }
 }

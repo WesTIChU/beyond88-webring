@@ -1,4 +1,11 @@
 export type GitHubEnvironment = Record<string, string | undefined>;
+export type DirectoryMember = {
+  path: string;
+  slug: string;
+  name: string;
+  url: string;
+  description: string;
+};
 
 const apiBase = 'https://api.github.com';
 
@@ -25,6 +32,58 @@ async function github<T>(token: string, repository: string, path: string, init: 
     throw new Error(`GitHub returned ${response.status}: ${detail.slice(0, 300)}`);
   }
   return response.json() as Promise<T>;
+}
+
+function decodeContent(content: string) {
+  const bytes = Uint8Array.from(atob(content.replace(/\s/g, '')), (character) => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function yamlScalar(value: string) {
+  const trimmed = value.trim();
+  if (trimmed.startsWith('"')) {
+    try { return String(JSON.parse(trimmed)); } catch { return ''; }
+  }
+  if (trimmed.startsWith("'") && trimmed.endsWith("'")) {
+    return trimmed.slice(1, -1).replace(/''/g, "'");
+  }
+  return trimmed;
+}
+
+function parseMemberYaml(content: string) {
+  const values: Record<string, string> = {};
+  for (const line of content.split(/\r?\n/)) {
+    const match = line.match(/^\s*(name|url|description)\s*:\s*(.*?)\s*$/);
+    if (match) values[match[1]] = yamlScalar(match[2]);
+  }
+  return values;
+}
+
+export async function directoryMembers(token: string, repository: string, branch = 'main') {
+  const entries = await github<Array<{ type: string; name: string; path: string }>>(
+    token,
+    repository,
+    `/contents/directory?ref=${encodeURIComponent(branch)}`
+  );
+  const members: DirectoryMember[] = [];
+  for (const entry of entries) {
+    if (entry.type !== 'file' || !entry.name.endsWith('.yaml')) continue;
+    const file = await github<{ content: string }>(
+      token,
+      repository,
+      `/contents/${entry.path}?ref=${encodeURIComponent(branch)}`
+    );
+    const values = parseMemberYaml(decodeContent(file.content));
+    if (!values.name || !values.url || !values.description || !/^https?:\/\/[^\s]+$/i.test(values.url)) continue;
+    members.push({
+      path: entry.path,
+      slug: entry.name.slice(0, -'.yaml'.length),
+      name: values.name,
+      url: values.url,
+      description: values.description
+    });
+  }
+  return members;
 }
 
 export function slugify(value: string) {

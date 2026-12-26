@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { ensureSchema } from '../../../lib/db';
+import { syncDirectoryMembers } from '../../../lib/directory-sync';
 import { pullRequestFiles, slugify } from '../../../lib/github';
 
 export const prerender = false;
@@ -41,13 +42,25 @@ export const POST: APIRoute = async ({ request, locals }) => {
   if (!await validSignature(body, request.headers.get('x-hub-signature-256'), secret)) {
     return json({ ok: false, error: 'Invalid signature.' }, 401);
   }
-  if (request.headers.get('x-github-event') !== 'pull_request') return json({ ok: true, ignored: true });
-
   let payload: any;
   try { payload = JSON.parse(body); } catch { return json({ ok: false, error: 'Invalid payload.' }, 400); }
 
   const repository = runtimeEnv.GITHUB_REPOSITORY || 'WesTIChU/beyond88-webring';
   if (payload.repository?.full_name !== repository) return json({ ok: false, error: 'Unknown repository.' }, 403);
+  const event = request.headers.get('x-github-event');
+  if (event === 'push') {
+    const baseBranch = runtimeEnv.GITHUB_BRANCH || 'main';
+    if (payload.ref !== `refs/heads/${baseBranch}`) return json({ ok: true, ignored: true });
+    const db = locals.runtime?.env?.DB;
+    if (!db) return json({ ok: false, error: 'Database is not connected.' }, 503);
+    try {
+      const result = await syncDirectoryMembers(db, runtimeEnv);
+      return json({ ok: true, ...result });
+    } catch {
+      return json({ ok: false, error: 'Directory synchronization failed.' }, 502);
+    }
+  }
+  if (event !== 'pull_request') return json({ ok: true, ignored: true });
   if (payload.action !== 'closed') return json({ ok: true, ignored: true });
 
   const pullRequest = payload.pull_request;
@@ -111,7 +124,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   await db.prepare(
-    'UPDATE submissions SET status = ?, reviewed_at = ?, email = ? WHERE id = ?'
-  ).bind(status, new Date().toISOString(), '', submission.id).run();
+    'UPDATE submissions SET status = ?, member_slug = ?, reviewed_at = ?, email = ? WHERE id = ?'
+  ).bind(status, status === 'approved' ? slugify(submission.name) : null, new Date().toISOString(), '', submission.id).run();
   return json({ ok: true, status });
 };

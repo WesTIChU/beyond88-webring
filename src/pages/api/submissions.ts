@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import { ensureSchema } from '../../lib/db';
-import { createSubmissionPullRequest } from '../../lib/github';
+import { createSubmissionPullRequest, slugify } from '../../lib/github';
 
 export const prerender = false;
 
@@ -54,8 +54,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   await db.prepare(
-    'UPDATE submissions SET branch_name = ?, pull_request_number = ?, pull_request_url = ? WHERE id = ?'
-  ).bind(pullRequest.branch, pullRequest.number, pullRequest.url, id).run();
+    'UPDATE submissions SET branch_name = ?, member_slug = ?, pull_request_number = ?, pull_request_url = ? WHERE id = ?'
+  ).bind(pullRequest.branch, slugify(name), pullRequest.number, pullRequest.url, id).run();
 
   return json({ ok: true, review_url: pullRequest.url });
 };
