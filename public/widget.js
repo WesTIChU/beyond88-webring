@@ -11,13 +11,13 @@
   }
 
   function render(websites) {
-    if (!websites || websites.length < 2) return;
+    if (!websites || websites.length < 1) return;
     var index = websites.findIndex(function (site) { return normalise(site.url) === current; });
     if (index < 0) return;
     var previous = websites[(index - 1 + websites.length) % websites.length];
     var next = websites[(index + 1) % websites.length];
     var others = websites.filter(function (_, i) { return i !== index; });
-    var random = others[Math.floor(Math.random() * others.length)];
+    var random = others.length ? others[Math.floor(Math.random() * others.length)] : previous;
     if (requestedStyle === 'custom') {
       var links = { previous: previous.url, random: random.url, next: next.url };
       window.Beyond88Webring = links;
