@@ -68,12 +68,8 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
           <section class="mailing-list" aria-labelledby="mailing-title">
             <h2 id="mailing-title">Retro Mailing List</h2>
             <p>Occasional news from the ring.</p>
-            <form id="mailing-form" method="post" action="/api/mailing-list">
-              <label class="sr-only" for="mailing-email">Email address</label>
-              <input id="mailing-email" name="email" type="email" placeholder="your@email.com" required />
-              <button type="submit">Join</button>
-              <small id="mailing-status" aria-live="polite"></small>
-            </form>
+            <div class="emailoctopus-container" data-newsletter-form data-submit-label="Subscribe"></div>
+            <noscript><a href="https://eomail5.com/form/d05079e4-fe0c-11f1-a125-a7ab92f2bf80">Subscribe</a></noscript>
           </section>
           <hr />
           <section class="visitor-counter-block" aria-labelledby="visitor-counter-label">
@@ -94,20 +90,13 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
       </footer>
     </div>
     <script>
-      const mailingForm = document.querySelector('#mailing-form');
-      const mailingStatus = document.querySelector('#mailing-status');
-      mailingForm?.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        mailingStatus.textContent = 'Sending...';
-        try {
-          const response = await fetch('/api/mailing-list', { method: 'POST', body: new FormData(mailingForm) });
-          const result = await response.json();
-          mailingStatus.textContent = result.ok ? ' Added!' : result.error;
-          if (result.ok) mailingForm.reset();
-        } catch {
-          mailingStatus.textContent = 'Try again later.';
-        }
-      });
+      const mailingContainer = document.querySelector('.emailoctopus-container');
+      if (mailingContainer) {
+        const script = document.createElement('script');
+        script.src = 'https://eomail5.com/form/d05079e4-fe0c-11f1-a125-a7ab92f2bf80.js';
+        script.dataset.form = 'd05079e4-fe0c-11f1-a125-a7ab92f2bf80';
+        mailingContainer.appendChild(script);
+      }
     </script>
   </body>
 </html>
