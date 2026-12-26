@@ -3,7 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { badge, title as titleImage } from '../../lib/assets';
 ---
 <Layout current="/widgets/" title="Widgets | Beyond 88 Webring">
-  <section>
+  <section class="widget-content">
     <h2>Widgets</h2>
     <p>Choose a look, then copy the matching live widget code:</p>
     <label for="widget-style">Widget style</label>
@@ -13,7 +13,7 @@ import { badge, title as titleImage } from '../../lib/assets';
       <option value="beyond88">Beyond88 logo</option>
       <option value="custom">Custom - add your own HTML/CSS</option>
     </select>
-    <textarea id="widget-code" aria-label="Webring widget code" readonly rows="3">&lt;script src="https://webring.beyond88.net/widget.js?style=delorean"&gt;&lt;/script&gt;</textarea>
+    <textarea id="widget-code" class="widget-code" aria-label="Webring widget code" readonly rows="3">&lt;script src="https://webring.beyond88.net/widget.js?style=delorean"&gt;&lt;/script&gt;</textarea>
     <div class="copy-action"><button type="button" id="copy-widget">Copy HTML</button> <span aria-live="polite" id="copy-status"></span></div>
     <p class="form-note">Choose <strong>Custom</strong> if you want to design the widget yourself. Copy the script below. It initialises the three live URLs but renders no HTML, so you can create your own Previous, Random and Next markup and style it however you like.</p>
     <h2>Preview</h2>
@@ -57,6 +57,38 @@ import { badge, title as titleImage } from '../../lib/assets';
     <p class="form-note">Your website must be approved and its address must match the URL submitted to the ring. The widget can be placed in a footer, sidebar, or small retro links section.</p>
   </section>
   <style>
+    .widget-content {
+      min-width: 0;
+      max-width: 100%;
+      overflow-x: hidden;
+      overflow-wrap: anywhere;
+    }
+    .widget-code,
+    .custom-example,
+    .custom-example pre,
+    .custom-example code {
+      max-width: 100%;
+      box-sizing: border-box;
+    }
+    .widget-code {
+      display: block;
+      width: 100%;
+      resize: vertical;
+      overflow-x: auto;
+      white-space: pre;
+    }
+    .custom-example {
+      width: 100%;
+      overflow-x: auto;
+      white-space: pre;
+      overflow-wrap: normal;
+      margin-left: 0;
+      margin-right: 0;
+    }
+    .custom-example code {
+      display: block;
+      min-width: max-content;
+    }
     .copy-action { margin-bottom: 12px; }
     .widget-preview {
       display: inline-flex;
