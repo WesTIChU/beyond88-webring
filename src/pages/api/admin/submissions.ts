@@ -8,7 +8,6 @@ type Submission = {
   name: string;
   url: string;
   description: string;
-  email: string;
   status: string;
   created_at: string;
 };
@@ -77,7 +76,7 @@ export const GET: APIRoute = async ({ request, locals }) => {
   if (!db) return json({ ok: false, error: 'Database is not connected.' }, 503);
   await ensureSchema(db);
   const rows = await db.prepare(
-    'SELECT id, name, url, description, email, status, created_at FROM submissions WHERE status = ? ORDER BY created_at ASC'
+    'SELECT id, name, url, description, status, created_at FROM submissions WHERE status = ? ORDER BY created_at ASC'
   ).bind('pending').all<Submission>();
   return json({ ok: true, submissions: rows.results || [] });
 };
@@ -97,7 +96,7 @@ export const POST: APIRoute = async ({ request, locals }) => {
   }
 
   const result = await db.prepare(
-    'SELECT id, name, url, description, email, status, created_at FROM submissions WHERE id = ? LIMIT 1'
+    'SELECT id, name, url, description, status, created_at FROM submissions WHERE id = ? LIMIT 1'
   ).bind(id).first<Submission>();
   if (!result) return json({ ok: false, error: 'Submission not found.' }, 404);
   if (result.status !== 'pending') return json({ ok: false, error: 'This submission has already been reviewed.' }, 409);
@@ -106,12 +105,12 @@ export const POST: APIRoute = async ({ request, locals }) => {
     let published;
     try { published = await publishToGitHub(result, runtimeEnv); }
     catch (error) { return json({ ok: false, error: error instanceof Error ? error.message : 'Could not publish to GitHub.' }, 502); }
-    await db.prepare('UPDATE submissions SET status = ?, reviewed_at = ? WHERE id = ?')
-      .bind('approved', new Date().toISOString(), id).run();
+    await db.prepare('UPDATE submissions SET status = ?, reviewed_at = ?, email = ? WHERE id = ?')
+      .bind('approved', new Date().toISOString(), '', id).run();
     return json({ ok: true, status: 'approved', published });
   }
 
-  await db.prepare('UPDATE submissions SET status = ?, reviewed_at = ? WHERE id = ?')
-    .bind('rejected', new Date().toISOString(), id).run();
+  await db.prepare('UPDATE submissions SET status = ?, reviewed_at = ?, email = ? WHERE id = ?')
+    .bind('rejected', new Date().toISOString(), '', id).run();
   return json({ ok: true, status: 'rejected' });
 };

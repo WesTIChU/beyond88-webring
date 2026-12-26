@@ -32,7 +32,7 @@ import Layout from '../../layouts/Layout.astro';
     status.textContent = data.submissions.length ? `${data.submissions.length} application(s) waiting.` : 'The queue is empty.';
     list.innerHTML = data.submissions.map((item) => `<article class="submission" data-id="${item.id}">
       <h3>${escapeHtml(item.name)}</h3><p><a href="${escapeHtml(item.url)}" target="_blank" rel="noopener">${escapeHtml(item.url)}</a></p>
-      <p>${escapeHtml(item.description)}</p><p><small>${escapeHtml(item.email)} · ${escapeHtml(item.created_at)}</small></p>
+      <p>${escapeHtml(item.description)}</p><p><small>${escapeHtml(item.created_at)}</small></p>
       <button class="approve" type="button">Approve and publish YAML</button> <button class="reject" type="button">Reject</button>
       <p class="item-status form-note" aria-live="polite"></p></article>`).join('');
     list.querySelectorAll('article').forEach((article) => {

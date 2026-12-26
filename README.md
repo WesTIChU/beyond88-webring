@@ -83,9 +83,10 @@ reuse an unrelated namespace.
 ## Membership submissions and approvals
 
 Visitors submit a site at `/join/`. The API validates the fields, ignores the
-honeypot, and stores the submission as `pending` in D1. Applicant email
-addresses are stored privately and are not returned by public member or widget
-endpoints.
+honeypot, and stores the submission as `pending` in D1. An applicant email is
+optional, remains private while the application is pending, is never returned
+by any public or admin API response, and is cleared when the application is
+approved or rejected.
 
 The private review page is `/admin/submissions`. Enter the `ADMIN_TOKEN` in
 the page; the browser sends it in the `x-admin-token` header. Approving a
