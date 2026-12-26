@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { ensureSchema } from '../../lib/db';
+import { createSubmissionPullRequest } from '../../lib/github';
 
 export const prerender = false;
 
@@ -39,11 +40,26 @@ export const POST: APIRoute = async ({ request, locals }) => {
 
   await ensureSchema(db);
 
-  await db.prepare(
+  const inserted = await db.prepare(
     'INSERT INTO submissions (name, url, description, email, status, created_at) VALUES (?, ?, ?, ?, ?, ?)'
   // The legacy D1 column is NOT NULL, so an omitted optional email is stored
   // as an empty private value for compatibility with existing databases.
   ).bind(name, url, description, email, 'pending', new Date().toISOString()).run();
 
-  return json({ ok: true });
+  const id = Number(inserted.meta.last_row_id);
+  const runtimeEnv = locals.runtime?.env as Record<string, string | undefined> | undefined;
+  if (!runtimeEnv) return json({ ok: false, error: 'The submission service is not configured yet.' }, 503);
+
+  let pullRequest;
+  try {
+    pullRequest = await createSubmissionPullRequest({ id, name, url, description }, runtimeEnv);
+  } catch {
+    return json({ ok: false, error: 'The submission could not be sent for review. Please try again later.' }, 502);
+  }
+
+  await db.prepare(
+    'UPDATE submissions SET branch_name = ?, pull_request_number = ?, pull_request_url = ? WHERE id = ?'
+  ).bind(pullRequest.branch, pullRequest.number, pullRequest.url, id).run();
+
+  return json({ ok: true, review_url: pullRequest.url });
 };

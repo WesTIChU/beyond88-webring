@@ -70,8 +70,8 @@ source code or client-side JavaScript:
 | Name | Type | Purpose |
 | --- | --- | --- |
 | `DB` | D1 binding | Membership submissions and mailing-list storage |
-| `ADMIN_TOKEN` | Secret | Protects the private submission desk |
 | `GITHUB_TOKEN` | Secret | Lets approved submissions publish member YAML |
+| `GITHUB_WEBHOOK_SECRET` | Secret | Verifies GitHub pull-request status webhooks |
 | `GITHUB_REPOSITORY` | Variable | `WesTIChU/beyond88-webring` |
 | `GITHUB_BRANCH` | Variable | `main` |
 
@@ -83,15 +83,19 @@ reuse an unrelated namespace.
 ## Membership submissions and approvals
 
 Visitors submit a site at `/join/`. The API validates the fields, ignores the
-honeypot, and stores the submission as `pending` in D1. An applicant email is
-optional, remains private while the application is pending, is never returned
-by any public or admin API response, and is cleared when the application is
-approved or rejected.
+honeypot, stores the submission as `pending` in private D1, and opens a GitHub
+pull request from a branch named `submissions/<safe-slug>-<id>`. The branch
+contains only `directory/<safe-slug>.yaml` with `name`, `url`, and
+`description`. Applicant email is optional, remains private in D1, is never
+written to GitHub or returned by an API, and is cleared when the pull request
+is merged or closed.
 
-The private review page is `/admin/submissions`. Enter the `ADMIN_TOKEN` in
-the page; the browser sends it in the `x-admin-token` header. Approving a
-submission writes a YAML member file to the configured GitHub repository and
-marks the D1 record approved. Rejecting it marks the record rejected.
+GitHub is the approval system. Maintainers must check the site before merging
+the pull request. A merged pull request marks the D1 submission approved; a
+closed unmerged pull request marks it rejected. A signed GitHub
+`pull_request` webhook updates those statuses. Only approved D1 submissions
+whose member YAML has been merged into `directory/` are used for navigation
+and public member data.
 
 ## Widget usage
 
