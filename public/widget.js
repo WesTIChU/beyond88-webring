@@ -37,6 +37,12 @@
     car.src = graphic[0];
     car.alt = graphic[1];
     car.style.cssText = 'display:block;width:' + graphic[2] + ';max-width:100%;height:auto;object-fit:contain;';
+    var brandLink = document.createElement('a');
+    brandLink.href = 'https://webring.beyond88.net/';
+    brandLink.setAttribute('aria-label', 'Visit the Beyond 88 Webring');
+    brandLink.title = 'Visit the Beyond 88 Webring';
+    brandLink.style.cssText = 'display:block;background:transparent;border:0;box-shadow:none;outline:0;';
+    brandLink.appendChild(car);
     var box = document.createElement('nav');
     box.setAttribute('aria-label', 'Beyond88 Webring');
     box.innerHTML = '<span aria-hidden="true">[</span> <a class="beyond88-previous" href="' + previous.url + '">Previous</a> <span aria-hidden="true">|</span> <a class="beyond88-random" href="' + random.url + '">Random</a> <span aria-hidden="true">|</span> <a class="beyond88-next" href="' + next.url + '">Next</a> <span aria-hidden="true">]</span>';
@@ -44,7 +50,7 @@
     box.querySelectorAll('a').forEach(function (link) {
       link.style.cssText = 'color:#c6ed91;background:transparent;border:0;box-shadow:none;outline:0;';
     });
-    widget.appendChild(car);
+    widget.appendChild(brandLink);
     widget.appendChild(box);
     scriptElement && scriptElement.insertAdjacentElement('afterend', widget);
   }

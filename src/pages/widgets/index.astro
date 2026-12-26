@@ -19,7 +19,7 @@ import { badge, title as titleImage } from '../../lib/assets';
     <h2>Preview</h2>
     <p id="widget-preview-text">This is the selected widget style. The graphic appears above the Previous, Random and Next links.</p>
     <div id="widget-preview" class="widget-preview" aria-label="Preview of the Beyond 88 Webring widget">
-      <img id="widget-preview-graphic" class="widget-car" src="/api/widget-assets/widget-car" alt="" aria-hidden="true" />
+       <a id="widget-preview-brand" class="widget-brand" href="https://webring.beyond88.net/" aria-label="Visit the Beyond 88 Webring" title="Visit the Beyond 88 Webring"><img id="widget-preview-graphic" class="widget-car" src="/api/widget-assets/widget-car" alt="" aria-hidden="true" /></a>
       <div class="widget-links">
         <span aria-hidden="true">[</span>
         <a href="/prev/">Previous</a>
@@ -73,6 +73,13 @@ import { badge, title as titleImage } from '../../lib/assets';
       font-weight: 700;
     }
     .widget-car { width: 220px; max-width: 100%; height: auto; }
+    .widget-brand {
+      display: block;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      outline: 0;
+    }
     .widget-links {
       display: flex;
       flex-wrap: wrap;
@@ -93,7 +100,7 @@ import { badge, title as titleImage } from '../../lib/assets';
     .widget-section-gap { height: 14px; }
     .widget-preview a { color: #c6ed91; }
     .widget-preview a:hover { color: #ffb632; }
-  .widget-preview.custom-preview { border: 0; padding: 0; background: transparent; font-weight: 400; }
+   .widget-preview.custom-preview { border: 0; padding: 0; background: transparent; font-weight: 400; }
   .widget-preview.custom-preview a { color: inherit; }
   .widget-preview[hidden], #preview-note[hidden] { display: none !important; }
   </style>
