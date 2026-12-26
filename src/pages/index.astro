@@ -30,6 +30,9 @@ const latestJoiners = approved?.length ? approved : [fallbackMember];
         {latestJoiners.map((member) => <tr><td><a href={member.url}>{member.name}</a></td><td>{member.description}</td></tr>)}
       </tbody>
     </table>
-    <p><a href="/members/">View the full Member Directory</a></p>
-  </section>
+     <p class="directory-link"><a href="/members/">View the full Member Directory</a></p>
+   </section>
+   <style>
+     .directory-link { margin-top: 14px; }
+   </style>
 </Layout>
