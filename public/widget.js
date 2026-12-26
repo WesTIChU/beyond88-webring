@@ -26,7 +26,7 @@
     }
     var widget = document.createElement('div');
     widget.setAttribute('data-beyond88-widget', 'true');
-    widget.style.cssText = 'display:inline-flex;flex-direction:column;align-items:center;gap:4px;';
+    widget.style.cssText = 'display:inline-flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;box-shadow:none;outline:0;padding:0;';
     var car = document.createElement('img');
     var graphics = {
       delorean: ['https://webring.beyond88.net/api/widget-assets/widget-car', 'Beyond88 time-travelling DeLorean', '220px'],
@@ -40,8 +40,10 @@
     var box = document.createElement('nav');
     box.setAttribute('aria-label', 'Beyond88 Webring');
     box.innerHTML = '<span aria-hidden="true">[</span> <a class="beyond88-previous" href="' + previous.url + '">Previous</a> <span aria-hidden="true">|</span> <a class="beyond88-random" href="' + random.url + '">Random</a> <span aria-hidden="true">|</span> <a class="beyond88-next" href="' + next.url + '">Next</a> <span aria-hidden="true">]</span>';
-    box.style.cssText = 'font: bold 14px/1.4 Courier New,monospace;background:#090b19;color:#f4efda;border:3px double #29b6c0;padding:8px 10px;display:inline-flex;gap:7px;align-items:center;';
-    box.querySelectorAll('a').forEach(function (link) { link.style.color = '#c6ed91'; });
+    box.style.cssText = 'font: bold 14px/1.4 Courier New,monospace;background:transparent;color:#f4efda;border:0;box-shadow:none;outline:0;padding:0;display:inline-flex;gap:7px;align-items:center;';
+    box.querySelectorAll('a').forEach(function (link) {
+      link.style.cssText = 'color:#c6ed91;background:transparent;border:0;box-shadow:none;outline:0;';
+    });
     widget.appendChild(car);
     widget.appendChild(box);
     scriptElement && scriptElement.insertAdjacentElement('afterend', widget);

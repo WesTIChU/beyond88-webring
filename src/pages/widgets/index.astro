@@ -59,20 +59,38 @@ import { badge, title as titleImage } from '../../lib/assets';
   <style>
     .copy-action { margin-bottom: 12px; }
     .widget-preview {
-    display: inline-flex;
-    flex-direction: column;
+      display: inline-flex;
+      flex-direction: column;
       align-items: center;
-    gap: 5px;
-      border: 3px double #29b6c0;
+      gap: 5px;
+      border: 0;
       background: transparent;
+      box-shadow: none;
+      outline: 0;
       color: #f4efda;
-      padding: 10px 12px;
+      padding: 0;
       margin: 4px 0 8px;
       font-weight: 700;
     }
-  .widget-car { width: 220px; max-width: 100%; height: auto; }
-  .widget-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; }
-  .widget-section-gap { height: 14px; }
+    .widget-car { width: 220px; max-width: 100%; height: auto; }
+    .widget-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      outline: 0;
+    }
+    .widget-links a {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+      outline: 0;
+    }
+    .widget-section-gap { height: 14px; }
     .widget-preview a { color: #c6ed91; }
     .widget-preview a:hover { color: #ffb632; }
   .widget-preview.custom-preview { border: 0; padding: 0; background: transparent; font-weight: 400; }
