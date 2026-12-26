@@ -32,8 +32,10 @@ export async function ensureSchema(db: Database) {
       id INTEGER PRIMARY KEY CHECK (id = 1),
       total INTEGER NOT NULL DEFAULT 0 CHECK (total >= 0)
     )`),
-    db.prepare('INSERT OR IGNORE INTO visitor_counter (id, total) VALUES (1, 0)')
   ]);
+  const counterColumns = await db.prepare('PRAGMA table_info(visitor_counter)').all<{ name: string }>();
+  const counterColumn = counterColumns.results?.some((column) => column.name === 'total') ? 'total' : 'count';
+  await db.prepare(`INSERT OR IGNORE INTO visitor_counter (id, ${counterColumn}) VALUES (1, 0)`).run();
 
   // Keep older databases compatible with the submission workflow.
   try { await db.prepare('ALTER TABLE submissions ADD COLUMN reviewed_at TEXT').run(); } catch { /* already present */ }
@@ -48,4 +50,9 @@ export async function ensureSchema(db: Database) {
   try { await db.prepare('ALTER TABLE submissions ADD COLUMN removal_branch_name TEXT').run(); } catch { /* already present */ }
   try { await db.prepare('ALTER TABLE submissions ADD COLUMN removal_pull_request_number INTEGER').run(); } catch { /* already present */ }
   try { await db.prepare('ALTER TABLE submissions ADD COLUMN removal_pull_request_url TEXT').run(); } catch { /* already present */ }
+}
+
+export async function visitorCounterColumn(db: Database): Promise<'count' | 'total'> {
+  const columns = await db.prepare('PRAGMA table_info(visitor_counter)').all<{ name: string }>();
+  return columns.results?.some((column) => column.name === 'total') ? 'total' : 'count';
 }
