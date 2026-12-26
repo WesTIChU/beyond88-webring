@@ -73,21 +73,31 @@ import { badge, title as titleImage } from '../../lib/assets';
     .widget-code {
       display: block;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       resize: vertical;
       overflow-x: auto;
       white-space: pre;
     }
     .custom-example {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       overflow-x: auto;
-      white-space: pre;
-      overflow-wrap: normal;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
       margin-left: 0;
       margin-right: 0;
     }
     .custom-example code {
       display: block;
-      min-width: max-content;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      white-space: inherit;
     }
     .copy-action { margin-bottom: 12px; }
     .widget-preview {
