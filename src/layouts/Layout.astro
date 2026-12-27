@@ -152,9 +152,10 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const restingDate = 'DEC 24 1996';
 
-      function scheduleDateRecalibration() {
+      function scheduleDateRecalibration(initial = false) {
         if (!dateDisplay || !dateAnimation || reducedMotion.matches) return;
-        window.setTimeout(runDateRecalibration, 60000 + Math.random() * 30000);
+        const delay = initial ? 8000 + Math.random() * 4000 : 45000 + Math.random() * 15000;
+        window.setTimeout(runDateRecalibration, delay);
       }
 
       function runDateRecalibration() {
@@ -180,7 +181,7 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
         advance();
       }
 
-      scheduleDateRecalibration();
+      scheduleDateRecalibration(true);
     </script>
   </body>
 </html>
