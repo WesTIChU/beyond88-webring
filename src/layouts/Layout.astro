@@ -88,7 +88,10 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
       <header>
         <a class="logo-link" href="/" aria-label="Beyond 88 Webring home"><img src={flux} alt="Flux capacitor" /></a>
         <a class="logo-link" href="/" aria-label="Beyond 88 Webring home"><img class="title" src={titleImage} alt="Beyond 88 Webring" /></a>
-        <img src={date} alt="Destination date: December 24, 1996" />
+        <div class="date-display" aria-label="Destination date: DEC 24 1996">
+          <img src={date} alt="" />
+          <span class="date-animation" aria-hidden="true">DEC 24 1996</span>
+        </div>
       </header>
       <div class="layout">
         <aside>
@@ -143,6 +146,42 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
         mailingContainer.appendChild(script);
       }
     </script>
+    <script>
+      const dateDisplay = document.querySelector('.date-display');
+      const dateAnimation = dateDisplay?.querySelector('.date-animation');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const restingDate = 'DEC 24 1996';
+
+      function scheduleDateRecalibration() {
+        if (!dateDisplay || !dateAnimation || reducedMotion.matches) return;
+        window.setTimeout(runDateRecalibration, 60000 + Math.random() * 30000);
+      }
+
+      function runDateRecalibration() {
+        if (!dateDisplay || !dateAnimation || reducedMotion.matches) return;
+        const dates = ['DEC 24 1996', 'DEC 25 1996', 'DEC 26 1996', 'DEC 25 1996', restingDate];
+        let index = 0;
+        dateDisplay.classList.add('is-animating');
+
+        const advance = () => {
+          dateAnimation.textContent = dates[index];
+          index += 1;
+          if (index < dates.length) {
+            window.setTimeout(advance, index === 3 ? 320 : 120);
+          } else {
+            window.setTimeout(() => {
+              dateDisplay.classList.remove('is-animating');
+              dateAnimation.textContent = restingDate;
+              scheduleDateRecalibration();
+            }, 220);
+          }
+        };
+
+        advance();
+      }
+
+      scheduleDateRecalibration();
+    </script>
   </body>
 </html>
 <style is:inline>
@@ -181,5 +220,52 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     line-height: 1.25 !important;
     margin: 8px 0 !important;
     opacity: 1 !important;
+  }
+</style>
+<style is:inline>
+  .date-display {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 382 / 130;
+    max-height: 108px;
+    overflow: hidden;
+  }
+  .date-display > img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .date-animation {
+    display: none;
+    position: absolute;
+    top: 40%;
+    right: 8%;
+    bottom: 12%;
+    left: 8%;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #030303;
+    color: #f21d16;
+    font-family: "Courier New", Courier, monospace;
+    font-size: clamp(8px, 2.6vw, 28px);
+    font-weight: 700;
+    letter-spacing: .02em;
+    line-height: 1;
+    text-shadow: 0 0 3px rgba(242, 29, 22, .7);
+    white-space: nowrap;
+  }
+  .date-display.is-animating .date-animation {
+    display: flex;
+    animation: time-circuit-flicker .45s steps(2, end) infinite;
+  }
+  @keyframes time-circuit-flicker {
+    0%, 100% { opacity: 1; transform: translateX(0); }
+    50% { opacity: .82; transform: translateX(1px); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .date-display.is-animating .date-animation {
+      animation: none;
+    }
   }
 </style>
