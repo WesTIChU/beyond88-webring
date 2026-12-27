@@ -129,6 +129,13 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     <script>
       const mailingContainer = document.querySelector('.emailoctopus-container');
       if (mailingContainer) {
+        const successObserver = new MutationObserver(() => {
+          const message = mailingContainer.querySelector('.emailoctopus-success-message');
+          if (message?.textContent?.includes('Nearly there')) {
+            message.textContent = 'Thanks for subscribing! Check your inbox and click the confirmation link to finish.';
+          }
+        });
+        successObserver.observe(mailingContainer, { subtree: true, childList: true, characterData: true });
         const script = document.createElement('script');
         script.src = 'https://eomail5.com/form/d05079e4-fe0c-11f1-a125-a7ab92f2bf80.js';
         script.dataset.form = 'd05079e4-fe0c-11f1-a125-a7ab92f2bf80';
@@ -166,5 +173,12 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     flex: 0 0 170px !important;
     min-width: 170px !important;
     width: 170px !important;
+  }
+  .mailing-list .emailoctopus-success-message {
+    color: #f4efda !important;
+    font-size: 12px !important;
+    line-height: 1.25 !important;
+    margin: 8px 0 !important;
+    opacity: 1 !important;
   }
 </style>
