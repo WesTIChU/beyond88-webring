@@ -89,8 +89,8 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
         <a class="logo-link" href="/" aria-label="Beyond 88 Webring home"><img src={flux} alt="Flux capacitor" /></a>
         <a class="logo-link" href="/" aria-label="Beyond 88 Webring home"><img class="title" src={titleImage} alt="Beyond 88 Webring" /></a>
         <div class="date-display" aria-label="Destination date: DEC 24 1996">
-          <img src={date} alt="" />
-          <span class="date-animation" aria-hidden="true"></span>
+          <img class="date-resting" src={date} alt="Destination date: DEC 24 1996" />
+          <img class="date-recalibration-frame" src="/date-frame-26.webp" alt="" aria-hidden="true" />
         </div>
       </header>
       <div class="layout">
@@ -148,66 +148,24 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     </script>
     <script>
       const dateDisplay = document.querySelector('.date-display');
-      const dateAnimation = dateDisplay?.querySelector('.date-animation');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const restingDate = 'DEC 24 1996';
-      const glyphSegments = {
-        '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg',
-        '4': 'bcfg', '5': 'acdfg', '6': 'acdefg', '7': 'abc',
-        '8': 'abcdefg', '9': 'abcdfg', D: 'bcdeg', E: 'adefg', C: 'adef'
-      };
-
-      function renderDate(value) {
-        if (!dateAnimation) return;
-        dateAnimation.replaceChildren();
-        for (const character of value) {
-          if (character === ' ') {
-            const space = document.createElement('span');
-            space.className = 'circuit-space';
-            dateAnimation.appendChild(space);
-            continue;
-          }
-          const glyph = document.createElement('span');
-          glyph.className = 'circuit-glyph';
-          for (const segment of glyphSegments[character] || '') {
-            const element = document.createElement('i');
-            element.className = `segment-${segment}`;
-            glyph.appendChild(element);
-          }
-          dateAnimation.appendChild(glyph);
-        }
-      }
+      const dateFrame = dateDisplay?.querySelector('.date-recalibration-frame');
 
       function scheduleDateRecalibration(initial = false) {
-        if (!dateDisplay || !dateAnimation || reducedMotion.matches) return;
+        if (!dateDisplay || !dateFrame || reducedMotion.matches) return;
         const delay = initial ? 8000 + Math.random() * 4000 : 45000 + Math.random() * 15000;
         window.setTimeout(runDateRecalibration, delay);
       }
 
       function runDateRecalibration() {
-        if (!dateDisplay || !dateAnimation || reducedMotion.matches) return;
-        const dates = ['DEC 24 1996', 'DEC 25 1996', 'DEC 26 1996', 'DEC 25 1996', restingDate];
-        let index = 0;
+        if (!dateDisplay || !dateFrame || reducedMotion.matches) return;
         dateDisplay.classList.add('is-animating');
-
-        const advance = () => {
-          renderDate(dates[index]);
-          index += 1;
-          if (index < dates.length) {
-            window.setTimeout(advance, index === 3 ? 320 : 120);
-          } else {
-            window.setTimeout(() => {
-              dateDisplay.classList.remove('is-animating');
-              renderDate(restingDate);
-              scheduleDateRecalibration();
-            }, 220);
-          }
-        };
-
-        advance();
+        window.setTimeout(() => {
+          dateDisplay.classList.remove('is-animating');
+          scheduleDateRecalibration();
+        }, 700);
       }
 
-      renderDate(restingDate);
       scheduleDateRecalibration(true);
     </script>
   </body>
@@ -263,80 +221,15 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     height: 100%;
     object-fit: contain;
   }
-  .date-animation {
-    display: none;
+  .date-resting,
+  .date-recalibration-frame {
     position: absolute;
-    top: 40%;
-    right: 8%;
-    bottom: 12%;
-    left: 8%;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: #030303;
-    font-size: clamp(8px, 2.6vw, 28px);
-    line-height: 1;
-    white-space: nowrap;
+    inset: 0;
+    object-fit: contain;
   }
-  .circuit-date {
-    display: flex;
-    align-items: center;
-  }
-  .circuit-glyph {
-    position: relative;
-    display: block;
-    width: .62em;
-    height: 1em;
-    margin: 0 .025em;
-  }
-  .circuit-space {
-    display: block;
-    width: .28em;
-  }
-  .circuit-glyph i {
-    position: absolute;
-    display: block;
-    background: #f21d16;
-    box-shadow: 0 0 3px rgba(242, 29, 22, .75);
-  }
-  .circuit-glyph .segment-a,
-  .circuit-glyph .segment-d,
-  .circuit-glyph .segment-g {
-    left: 14%;
-    width: 72%;
-    height: 8%;
-    clip-path: polygon(12% 0, 88% 0, 100% 50%, 88% 100%, 12% 100%, 0 50%);
-  }
-  .circuit-glyph .segment-a { top: 0; }
-  .circuit-glyph .segment-g { top: 46%; }
-  .circuit-glyph .segment-d { bottom: 0; }
-  .circuit-glyph .segment-b,
-  .circuit-glyph .segment-c,
-  .circuit-glyph .segment-e,
-  .circuit-glyph .segment-f {
-    width: 10%;
-    height: 42%;
-    clip-path: polygon(50% 0, 100% 12%, 100% 88%, 50% 100%, 0 88%, 0 12%);
-  }
-  .circuit-glyph .segment-f,
-  .circuit-glyph .segment-b { top: 5%; }
-  .circuit-glyph .segment-e,
-  .circuit-glyph .segment-c { bottom: 5%; }
-  .circuit-glyph .segment-f,
-  .circuit-glyph .segment-e { left: 0; }
-  .circuit-glyph .segment-b,
-  .circuit-glyph .segment-c { right: 0; }
-  .date-display.is-animating .date-animation {
-    display: flex;
-    animation: time-circuit-flicker .45s steps(2, end) infinite;
-  }
-  @keyframes time-circuit-flicker {
-    0%, 100% { opacity: 1; transform: translateX(0); }
-    50% { opacity: .82; transform: translateX(1px); }
-  }
+  .date-recalibration-frame { visibility: hidden; }
+  .date-display.is-animating .date-recalibration-frame { visibility: visible; }
   @media (prefers-reduced-motion: reduce) {
-    .date-display.is-animating .date-animation {
-      animation: none;
-    }
+    .date-display.is-animating .date-recalibration-frame { visibility: hidden; }
   }
 </style>
