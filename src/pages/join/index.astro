@@ -34,11 +34,13 @@ import Layout from '../../layouts/Layout.astro';
     status.textContent = 'Sending...';
     try {
       const response = await fetch('/api/submissions', { method: 'POST', body: new FormData(form) });
-      const result = await response.json();
-      status.textContent = result.ok ? 'Thanks - your site has been sent for review.' : result.error;
-      if (result.ok) form.reset();
+      const result = await response.json().catch(() => null);
+      status.textContent = result?.ok
+        ? 'Thanks - your site has been sent for review.'
+        : (result?.error || `The submission could not be sent (${response.status}). Please try again later.`);
+      if (result?.ok) form.reset();
     } catch {
-      status.textContent = 'The submission desk could not be reached. Please try again later.';
+      status.textContent = 'The submission desk could not be reached. Please check your connection and try again.';
     }
   });
 </script>

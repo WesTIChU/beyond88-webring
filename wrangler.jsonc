@@ -3,6 +3,11 @@
   "name": "beyond88-webring",
   "pages_build_output_dir": "./dist",
   "compatibility_date": "2026-12-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "GITHUB_REPOSITORY": "WesTIChU/beyond88-webring",
+    "GITHUB_BRANCH": "main"
+  },
   "d1_databases": [
     {
       "binding": "DB",
