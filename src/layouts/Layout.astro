@@ -150,6 +150,12 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
       const dateDisplay = document.querySelector('.date-display');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
       const dateFrame = dateDisplay?.querySelector('.date-panel-animation');
+      const panelFrames = [
+        '/date-panel-26.png',
+        '/date-panel-24.png',
+        '/date-panel-26.png',
+        '/date-panel-outatime.png'
+      ];
 
       function scheduleDateRecalibration(initial = false) {
         if (!dateDisplay || !dateFrame || reducedMotion.matches) return;
@@ -159,11 +165,24 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
 
       function runDateRecalibration() {
         if (!dateDisplay || !dateFrame || reducedMotion.matches) return;
+        let frameIndex = 0;
+        dateFrame.src = panelFrames[frameIndex];
         dateDisplay.classList.add('is-animating');
-        window.setTimeout(() => {
-          dateDisplay.classList.remove('is-animating');
-          scheduleDateRecalibration();
-        }, 700);
+
+        const advance = () => {
+          frameIndex += 1;
+          if (frameIndex < panelFrames.length) {
+            dateFrame.src = panelFrames[frameIndex];
+            window.setTimeout(advance, frameIndex === panelFrames.length - 1 ? 450 : 75);
+          } else {
+            window.setTimeout(() => {
+              dateDisplay.classList.remove('is-animating');
+              scheduleDateRecalibration();
+            }, 180);
+          }
+        };
+
+        window.setTimeout(advance, 75);
       }
 
       scheduleDateRecalibration(true);
