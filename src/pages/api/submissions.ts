@@ -49,8 +49,19 @@ export const POST: APIRoute = async ({ request, locals }) => {
   let pullRequest;
   try {
     pullRequest = await createSubmissionPullRequest({ id, name, url, description }, runtimeEnv);
-  } catch {
-    return json({ ok: false, error: 'The submission could not be sent for review. Please try again later.' }, 502);
+  } catch (error) {
+    // Keep credentials and GitHub response bodies out of the client response,
+    // while retaining the status code needed to diagnose deployment config.
+    console.error('GitHub submission handoff failed', error);
+    const githubStatus = error instanceof Error
+      ? error.message.match(/GitHub returned (\d{3})/)?.[1]
+      : undefined;
+    return json({
+      ok: false,
+      error: githubStatus
+        ? `The review service rejected the submission (GitHub ${githubStatus}).`
+        : 'The submission could not be sent for review. Please try again later.'
+    }, 502);
   }
 
   await db.prepare(
