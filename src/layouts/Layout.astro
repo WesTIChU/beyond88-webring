@@ -107,7 +107,7 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
           <hr />
           <section class="mailing-list" aria-labelledby="mailing-title">
             <h2 id="mailing-title">Letters from Beyond 88</h2>
-            <p>Occasional transmissions from the Webring - new members, old-web discoveries and updates from the independent web.</p>
+            <p>Occasional dispatches from the Webring - new members and old-web discoveries.</p>
             <div class="emailoctopus-container" data-newsletter-form data-submit-label="Subscribe"></div>
             <noscript><a href="https://eomail5.com/form/d05079e4-fe0c-11f1-a125-a7ab92f2bf80">Subscribe</a></noscript>
           </section>
@@ -143,4 +143,15 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
 <style is:inline>
   /* Typography only: match the compact monospace feel of beyond88.net. */
   html,body,button,input,textarea{font-family:"Courier New",Courier,monospace}
+</style>
+<style is:inline>
+  .mailing-list .emailoctopus-form input[type="submit"] {
+    background: #535637 !important;
+    border: 3px outset #a5a17a !important;
+    border-radius: 0 !important;
+    color: #f4efda !important;
+    font-family: "Courier New", Courier, monospace !important;
+    font-weight: 700 !important;
+    padding: 3px 7px !important;
+  }
 </style>
