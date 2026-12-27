@@ -90,7 +90,7 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
         <a class="logo-link" href="/" aria-label="Beyond 88 Webring home"><img class="title" src={titleImage} alt="Beyond 88 Webring" /></a>
         <div class="date-display" aria-label="Destination date: DEC 24 1996">
           <img class="date-resting" src={date} alt="Destination date: DEC 24 1996" />
-          <img class="date-recalibration-frame" src="/date-frame-26.webp" alt="" aria-hidden="true" />
+          <img class="date-panel-animation" src="/date-panel-26.png" alt="" aria-hidden="true" />
         </div>
       </header>
       <div class="layout">
@@ -149,7 +149,7 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     <script>
       const dateDisplay = document.querySelector('.date-display');
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const dateFrame = dateDisplay?.querySelector('.date-recalibration-frame');
+      const dateFrame = dateDisplay?.querySelector('.date-panel-animation');
 
       function scheduleDateRecalibration(initial = false) {
         if (!dateDisplay || !dateFrame || reducedMotion.matches) return;
@@ -222,14 +222,14 @@ const visitorDisplay = String(Math.min(visitorCount, 9999999)).padStart(7, '0');
     object-fit: contain;
   }
   .date-resting,
-  .date-recalibration-frame {
+  .date-panel-animation {
     position: absolute;
     inset: 0;
     object-fit: contain;
   }
-  .date-recalibration-frame { visibility: hidden; }
-  .date-display.is-animating .date-recalibration-frame { visibility: visible; }
+  .date-panel-animation { visibility: hidden; }
+  .date-display.is-animating .date-panel-animation { visibility: visible; }
   @media (prefers-reduced-motion: reduce) {
-    .date-display.is-animating .date-recalibration-frame { visibility: hidden; }
+    .date-display.is-animating .date-panel-animation { visibility: hidden; }
   }
 </style>
