@@ -143,6 +143,7 @@
     };
     var graphic = graphics[requestedStyle] || graphics.delorean;
     var auditMode = scriptElement && scriptElement.hasAttribute('data-beyond88-audit');
+    if (auditMode) widget.setAttribute('data-beyond88-audit', 'true');
     var image = document.createElement('img');
     image.src = graphic[0];
     image.alt = graphic[1];
