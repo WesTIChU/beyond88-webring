@@ -75,27 +75,25 @@
     var parentStyle = window.getComputedStyle(widget.parentElement);
     var complexBackground = parentStyle.backgroundImage && parentStyle.backgroundImage !== 'none';
     var darkBackground = luminance(background) < 0.48;
-    var text = darkBackground ? '#f4efda' : '#1b1b18';
-    var link = darkBackground ? '#c6ed91' : '#075c4e';
-    var bracket = darkBackground ? '#f4efda' : '#3d4030';
-    var edge = darkBackground ? 'none' : 'drop-shadow(0 0 1px rgba(0,0,0,.72))';
-    var mixedTextEdge = complexBackground
-      ? '0 0 2px rgba(0,0,0,.82),0 0 2px rgba(255,255,255,.56)'
-      : (darkBackground ? 'none' : '0 0 1px rgba(255,255,255,.75)');
-    setImportant(box, 'color', text);
-    setImportant(box, 'text-shadow', mixedTextEdge);
+    var panel = !darkBackground || complexBackground;
+    setImportant(widget, 'background', panel ? '#030411' : 'transparent');
+    setImportant(widget, 'border', panel ? '2px solid #a5a17a' : '0');
+    setImportant(widget, 'box-shadow', panel ? 'inset 0 0 0 1px #29b6c0' : 'none');
+    setImportant(widget, 'padding', panel ? '6px 8px 5px' : '0');
+    setImportant(box, 'color', '#f4efda');
+    setImportant(box, 'text-shadow', 'none');
+    setImportant(image, 'filter', 'none');
     box.querySelectorAll('a').forEach(function (linkElement) {
-      setImportant(linkElement, 'color', link);
-      setImportant(linkElement, 'text-shadow', complexBackground
-        ? '0 0 2px rgba(0,0,0,.82),0 0 2px rgba(255,255,255,.56)'
-        : (darkBackground ? 'none' : '0 0 1px rgba(255,255,255,.85)'));
+      setImportant(linkElement, 'color', '#c6ed91');
+      setImportant(linkElement, 'text-shadow', 'none');
     });
     box.querySelectorAll('[aria-hidden="true"]').forEach(function (mark) {
-      setImportant(mark, 'color', bracket);
+      setImportant(mark, 'color', '#f4efda');
     });
-    setImportant(image, 'filter', edge);
+    setImportant(box, 'flex-wrap', panel ? 'wrap' : 'nowrap');
+    setImportant(box, 'justify-content', panel ? 'center' : 'normal');
     setImportant(brandLink, 'text-decoration', 'none');
-    widget.setAttribute('data-beyond88-background', darkBackground ? 'dark' : 'light');
+    widget.setAttribute('data-beyond88-background', panel ? 'panel' : 'dark');
   }
 
   function watchBackground(widget, image, box, brandLink) {

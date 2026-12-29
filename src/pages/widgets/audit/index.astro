@@ -33,11 +33,11 @@ import Layout from '../../../layouts/Layout.astro';
     <p><code>style=custom</code> renders no markup, preserves the existing <code>Beyond88Webring</code> object and emits <code>beyond88:ready</code> with Previous, Random and Next URLs.</p>
     <h3>Audit results</h3>
     <ul class="results">
-      <li><strong>DeLorean:</strong> 220px source width, responsive max-width, image shadow only when the host is light.</li>
-      <li><strong>B88:</strong> 92px source width, responsive max-width, readable navigation on dark and light surfaces.</li>
-      <li><strong>Beyond88 logo:</strong> 250px source width, responsive max-width, readable navigation on dark and light surfaces.</li>
+      <li><strong>DeLorean:</strong> 220px source width, responsive max-width, compact dark panel on light or uncertain surfaces.</li>
+      <li><strong>B88:</strong> 92px source width, responsive max-width, original artwork and navigation colours inside the same adaptive panel.</li>
+      <li><strong>Beyond88 logo:</strong> 250px source width, responsive max-width, square metallic panel only when contrast needs it.</li>
       <li><strong>Custom:</strong> no visual output by design; existing URL parameters and ready event are unchanged.</li>
-      <li><strong>All styles:</strong> inline important colours resist aggressive global anchors; background changes on html/body are detected automatically; transparent and nested surfaces inherit the nearest effective solid background.</li>
+      <li><strong>All styles:</strong> dark surfaces remain transparent and borderless; light, gradient or uncertain surfaces receive one compact dark retro panel; background changes on html/body are detected automatically.</li>
     </ul>
     <p class="audit-note">Manual matrix: black, dark blue, white, cream, light grey, coloured, gradient, transparent/nested, light/dark toggle, desktop and narrow viewport. Plain HTML, Astro, React, WordPress and static-generator embeds use the same standards-compliant script tag; no framework runtime is required.</p>
   </section>
