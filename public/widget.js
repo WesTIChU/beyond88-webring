@@ -138,6 +138,7 @@
       beyond88: ['https://webring.beyond88.net/api/widget-assets/title', 'Beyond 88 Webring logo', '250px']
     };
     var graphic = graphics[requestedStyle] || graphics.delorean;
+    var auditMode = scriptElement && scriptElement.hasAttribute('data-beyond88-audit');
     var image = document.createElement('img');
     image.src = graphic[0];
     image.alt = graphic[1];
@@ -167,6 +168,14 @@
       [box, 'align-items', 'center'], [box, 'gap', '7px'],
       [box, 'white-space', 'nowrap'], [box, 'max-width', '100%']
     ].forEach(function (entry) { setImportant(entry[0], entry[1], entry[2]); });
+    if (auditMode) {
+      setImportant(widget, 'min-width', '0');
+      setImportant(box, 'min-width', '0');
+      setImportant(box, 'width', '100%');
+      setImportant(box, 'white-space', 'normal');
+      setImportant(box, 'flex-wrap', 'wrap');
+      setImportant(box, 'justify-content', 'center');
+    }
     box.querySelectorAll('a').forEach(function (linkElement) {
       setImportant(linkElement, 'background', 'transparent');
       setImportant(linkElement, 'border', '0');

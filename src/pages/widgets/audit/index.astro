@@ -22,10 +22,10 @@ import Layout from '../../../layouts/Layout.astro';
       ].map(([style, label]) => (
         <article class="audit-card">
           <h3>{label} <code>{style}</code></h3>
-          <div class="test-surface surface-black"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
-          <div class="test-surface surface-cream"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
-          <div class="test-surface surface-colour"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
-          <div class="test-surface surface-gradient"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
+          <div class="test-surface surface-black"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net" data-beyond88-audit></script></div>
+          <div class="test-surface surface-cream"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net" data-beyond88-audit></script></div>
+          <div class="test-surface surface-colour"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net" data-beyond88-audit></script></div>
+          <div class="test-surface surface-gradient"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net" data-beyond88-audit></script></div>
         </article>
       ))}
     </div>
