@@ -170,6 +170,7 @@
     ].forEach(function (entry) { setImportant(entry[0], entry[1], entry[2]); });
     if (auditMode) {
       setImportant(widget, 'min-width', '0');
+      setImportant(widget, 'width', '100%');
       setImportant(box, 'min-width', '0');
       setImportant(box, 'width', '100%');
       setImportant(box, 'white-space', 'normal');
