@@ -92,6 +92,10 @@
     });
     setImportant(box, 'flex-wrap', panel ? 'wrap' : 'nowrap');
     setImportant(box, 'justify-content', panel ? 'center' : 'normal');
+    if (widget.hasAttribute('data-beyond88-audit')) {
+      setImportant(box, 'flex-wrap', 'wrap');
+      setImportant(box, 'justify-content', 'center');
+    }
     setImportant(brandLink, 'text-decoration', 'none');
     widget.setAttribute('data-beyond88-background', panel ? 'panel' : 'dark');
   }
