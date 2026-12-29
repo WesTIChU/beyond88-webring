@@ -44,10 +44,10 @@ import Layout from '../../../layouts/Layout.astro';
   <style>
     .widget-audit { min-width: 0; }
     .widget-audit button { margin: 0 0 14px; }
-    .audit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-    .audit-card { min-width: 0; border: 3px ridge #a5a17a; padding: 8px; }
+    .audit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
+    .audit-card { min-width: 0; border: 3px ridge #a5a17a; padding: 8px; overflow: visible; }
     .audit-card h3 { font-size: 1em; margin: 0 0 8px; }
-    .test-surface { min-height: 118px; display: grid; place-items: center; margin: 6px 0; padding: 8px; overflow: hidden; }
+    .test-surface { min-height: 132px; display: grid; place-items: center; margin: 6px 0; padding: 8px; overflow: visible; box-sizing: border-box; }
     .surface-black { background: #030411; }
     .surface-cream { background: #f4efda; color: #171717; }
     .surface-colour { background: #6b2d5c; }
