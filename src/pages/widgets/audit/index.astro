@@ -6,48 +6,68 @@ import Layout from '../../../layouts/Layout.astro';
     <h2>Widget compatibility audit</h2>
     <p>This page runs the production widget script in the same way a member site does. Toggle the host theme and compare every style against representative backgrounds.</p>
     <button id="theme-toggle" type="button">Toggle light/dark host theme</button>
-    <h3>Inventory</h3>
-    <ul>
-      <li><code>style=delorean</code> - <code>/api/widget-assets/widget-car</code>, 220px DeLorean/fire graphic.</li>
-      <li><code>style=b88</code> - <code>/api/widget-assets/badge</code>, 92px shield graphic.</li>
-      <li><code>style=beyond88</code> - <code>/api/widget-assets/title</code>, 250px Beyond 88 logo.</li>
-      <li><code>style=custom</code> - no image or generated HTML; exposes the three live URLs.</li>
-    </ul>
-    <p>Each visual mode uses the embed <code>&lt;script src="https://webring.beyond88.net/widget.js?style=MODE"&gt;&lt;/script&gt;</code>. Omit <code>?style=MODE</code> for the backwards-compatible DeLorean default. Images retain their existing dimensions and source animations.</p>
-    <div class="audit-grid">
+    <h3>Visual tests</h3>
+    <div class="audit-sections">
       {[
         ['delorean', 'DeLorean and fire'],
         ['b88', 'B88 shield'],
         ['beyond88', 'Beyond88 logo']
       ].map(([style, label]) => (
-        <article class="audit-card">
+        <section class="audit-section">
           <h3>{label} <code>{style}</code></h3>
-          <div class="test-surface surface-black"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net" data-beyond88-audit></script></div>
-          <div class="test-surface surface-cream"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net" data-beyond88-audit></script></div>
-          <div class="test-surface surface-colour"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net" data-beyond88-audit></script></div>
-          <div class="test-surface surface-gradient"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net" data-beyond88-audit></script></div>
-        </article>
+          <div class="surface-grid">
+            {[
+              ['surface-black', 'Dark'],
+              ['surface-cream', 'Light'],
+              ['surface-colour', 'Coloured'],
+              ['surface-gradient', 'Gradient']
+            ].map(([surface, background]) => (
+              <div class={`test-surface ${surface}`}>
+                <strong class="surface-label">{background}</strong>
+                <div class="widget-stage"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
+              </div>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
-    <h3>Custom mode</h3>
-    <p><code>style=custom</code> renders no markup, preserves the existing <code>Beyond88Webring</code> object and emits <code>beyond88:ready</code> with Previous, Random and Next URLs.</p>
-    <h3>Audit results</h3>
-    <ul class="results">
-      <li><strong>DeLorean:</strong> 220px source width, responsive max-width, compact dark panel on light or uncertain surfaces.</li>
-      <li><strong>B88:</strong> 92px source width, responsive max-width, original artwork and navigation colours inside the same adaptive panel.</li>
-      <li><strong>Beyond88 logo:</strong> 250px source width, responsive max-width, square metallic panel only when contrast needs it.</li>
-      <li><strong>Custom:</strong> no visual output by design; existing URL parameters and ready event are unchanged.</li>
-      <li><strong>All styles:</strong> dark surfaces remain transparent and borderless; light, gradient or uncertain surfaces receive one compact dark retro panel; background changes on html/body are detected automatically.</li>
-    </ul>
-    <p class="audit-note">Manual matrix: black, dark blue, white, cream, light grey, coloured, gradient, transparent/nested, light/dark toggle, desktop and narrow viewport. Plain HTML, Astro, React, WordPress and static-generator embeds use the same standards-compliant script tag; no framework runtime is required.</p>
+    <section class="audit-details">
+      <h3>Implementation details</h3>
+      <h4>Inventory</h4>
+      <ul>
+        <li><code>style=delorean</code> - <code>/api/widget-assets/widget-car</code>, 220px DeLorean/fire graphic.</li>
+        <li><code>style=b88</code> - <code>/api/widget-assets/badge</code>, 92px shield graphic.</li>
+        <li><code>style=beyond88</code> - <code>/api/widget-assets/title</code>, 250px Beyond 88 logo.</li>
+        <li><code>style=custom</code> - no image or generated HTML; exposes the three live URLs.</li>
+      </ul>
+      <p>Each visual mode uses the embed <code>&lt;script src="https://webring.beyond88.net/widget.js?style=MODE"&gt;&lt;/script&gt;</code>. Omit <code>?style=MODE</code> for the backwards-compatible DeLorean default. Images retain their existing dimensions and source animations.</p>
+      <h4>Custom mode</h4>
+      <p><code>style=custom</code> renders no markup, preserves the existing <code>Beyond88Webring</code> object and emits <code>beyond88:ready</code> with Previous, Random and Next URLs.</p>
+      <h4>Audit results</h4>
+      <ul class="results">
+        <li><strong>DeLorean:</strong> 220px source width, responsive max-width, compact dark panel on light or uncertain surfaces.</li>
+        <li><strong>B88:</strong> 92px source width, responsive max-width, original artwork and navigation colours inside the same adaptive panel.</li>
+        <li><strong>Beyond88 logo:</strong> 250px source width, responsive max-width, square metallic panel only when contrast needs it.</li>
+        <li><strong>Custom:</strong> no visual output by design; existing URL parameters and ready event are unchanged.</li>
+        <li><strong>All styles:</strong> dark surfaces remain transparent and borderless; light, gradient or uncertain surfaces receive one compact dark retro panel; background changes on html/body are detected automatically.</li>
+      </ul>
+      <p class="audit-note">Manual matrix: black, dark blue, white, cream, light grey, coloured, gradient, transparent/nested, light/dark toggle, desktop and narrow viewport. Plain HTML, Astro, React, WordPress and static-generator embeds use the same standards-compliant script tag; no framework runtime is required.</p>
+    </section>
   </section>
   <style>
     .widget-audit { min-width: 0; }
     .widget-audit button { margin: 0 0 14px; }
-    .audit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
-    .audit-card { min-width: 0; border: 3px ridge #a5a17a; padding: 8px; overflow: visible; }
-    .audit-card h3 { font-size: 1em; margin: 0 0 8px; }
-    .test-surface { min-height: 132px; display: grid; place-items: center; margin: 6px 0; padding: 8px; overflow: visible; box-sizing: border-box; }
+    .audit-sections { display: grid; gap: 18px; }
+    .audit-section { min-width: 0; border: 3px ridge #a5a17a; padding: 12px; }
+    .audit-section > h3 { font-size: 1.05em; margin: 0 0 10px; }
+    .surface-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .test-surface { min-width: 0; min-height: 190px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 14px; overflow: visible; box-sizing: border-box; text-align: center; }
+    .surface-label { font-size: .85em; letter-spacing: .08em; text-transform: uppercase; }
+    .widget-stage { width: 100%; min-width: 0; min-height: 112px; display: flex; align-items: center; justify-content: center; }
+    .widget-stage > script { display: block; }
+    .audit-details { margin-top: 24px; border-top: 3px ridge #a5a17a; padding-top: 14px; }
+    .audit-details h3 { margin: 0 0 12px; }
+    .audit-details h4 { margin: 14px 0 6px; }
     .surface-black { background: #030411; }
     .surface-cream { background: #f4efda; color: #171717; }
     .surface-colour { background: #6b2d5c; }
@@ -57,7 +77,8 @@ import Layout from '../../../layouts/Layout.astro';
     .audit-note { border-top: 2px solid #29b6c0; padding-top: 8px; font-size: .9em; }
     :global(html.audit-light), :global(body.audit-light) { background: #f4efda !important; color: #171717; }
     @media (max-width: 760px) {
-      .audit-grid { grid-template-columns: 1fr; }
+      .surface-grid { grid-template-columns: 1fr; }
+      .test-surface { min-height: 180px; }
     }
   </style>
   <script>
