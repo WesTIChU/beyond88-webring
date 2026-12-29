@@ -1,0 +1,70 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+---
+<Layout current="/widgets/" title="Beyond 88 Widget Compatibility Audit" description="Local compatibility and visual test page for every Beyond 88 Webring widget style.">
+  <section class="widget-audit">
+    <h2>Widget compatibility audit</h2>
+    <p>This page runs the production widget script in the same way a member site does. Toggle the host theme and compare every style against representative backgrounds.</p>
+    <button id="theme-toggle" type="button">Toggle light/dark host theme</button>
+    <h3>Inventory</h3>
+    <ul>
+      <li><code>style=delorean</code> - <code>/api/widget-assets/widget-car</code>, 220px DeLorean/fire graphic.</li>
+      <li><code>style=b88</code> - <code>/api/widget-assets/badge</code>, 92px shield graphic.</li>
+      <li><code>style=beyond88</code> - <code>/api/widget-assets/title</code>, 250px Beyond 88 logo.</li>
+      <li><code>style=custom</code> - no image or generated HTML; exposes the three live URLs.</li>
+    </ul>
+    <p>Each visual mode uses the embed <code>&lt;script src="https://webring.beyond88.net/widget.js?style=MODE"&gt;&lt;/script&gt;</code>. Omit <code>?style=MODE</code> for the backwards-compatible DeLorean default. Images retain their existing dimensions and source animations.</p>
+    <div class="audit-grid">
+      {[
+        ['delorean', 'DeLorean and fire'],
+        ['b88', 'B88 shield'],
+        ['beyond88', 'Beyond88 logo']
+      ].map(([style, label]) => (
+        <article class="audit-card">
+          <h3>{label} <code>{style}</code></h3>
+          <div class="test-surface surface-black"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
+          <div class="test-surface surface-cream"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
+          <div class="test-surface surface-colour"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
+          <div class="test-surface surface-gradient"><script src={`/widget.js?style=${style}`} data-beyond88-preview-origin="https://beyond88.net"></script></div>
+        </article>
+      ))}
+    </div>
+    <h3>Custom mode</h3>
+    <p><code>style=custom</code> renders no markup, preserves the existing <code>Beyond88Webring</code> object and emits <code>beyond88:ready</code> with Previous, Random and Next URLs.</p>
+    <h3>Audit results</h3>
+    <ul class="results">
+      <li><strong>DeLorean:</strong> 220px source width, responsive max-width, image shadow only when the host is light.</li>
+      <li><strong>B88:</strong> 92px source width, responsive max-width, readable navigation on dark and light surfaces.</li>
+      <li><strong>Beyond88 logo:</strong> 250px source width, responsive max-width, readable navigation on dark and light surfaces.</li>
+      <li><strong>Custom:</strong> no visual output by design; existing URL parameters and ready event are unchanged.</li>
+      <li><strong>All styles:</strong> inline important colours resist aggressive global anchors; background changes on html/body are detected automatically; transparent and nested surfaces inherit the nearest effective solid background.</li>
+    </ul>
+    <p class="audit-note">Manual matrix: black, dark blue, white, cream, light grey, coloured, gradient, transparent/nested, light/dark toggle, desktop and narrow viewport. Plain HTML, Astro, React, WordPress and static-generator embeds use the same standards-compliant script tag; no framework runtime is required.</p>
+  </section>
+  <style>
+    .widget-audit { min-width: 0; }
+    .widget-audit button { margin: 0 0 14px; }
+    .audit-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .audit-card { min-width: 0; border: 3px ridge #a5a17a; padding: 8px; }
+    .audit-card h3 { font-size: 1em; margin: 0 0 8px; }
+    .test-surface { min-height: 118px; display: grid; place-items: center; margin: 6px 0; padding: 8px; overflow: hidden; }
+    .surface-black { background: #030411; }
+    .surface-cream { background: #f4efda; color: #171717; }
+    .surface-colour { background: #6b2d5c; }
+    .surface-gradient { background: linear-gradient(125deg, #0b2846, #d99a4e 52%, #eee8d5); }
+    .widget-audit code { font-size: .85em; }
+    .results { padding-left: 20px; }
+    .audit-note { border-top: 2px solid #29b6c0; padding-top: 8px; font-size: .9em; }
+    :global(html.audit-light), :global(body.audit-light) { background: #f4efda !important; color: #171717; }
+    @media (max-width: 760px) {
+      .audit-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <script>
+    const toggle = document.getElementById('theme-toggle');
+    toggle?.addEventListener('click', () => {
+      document.documentElement.classList.toggle('audit-light');
+      document.body.classList.toggle('audit-light');
+    });
+  </script>
+</Layout>
